@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const src = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 
 // Fuentes locales desde @fontsource
 const fontDir = path.join(root, 'node_modules', '@fontsource', 'schibsted-grotesk', 'files');
@@ -28,7 +28,7 @@ let html = src
   .replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link rel="stylesheet" href="fonts.css">')
   .replace(/<script type="application\/json" id="claude-artifacts-manifest">.*?<\/script>\s*/s, '')
   .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'">`)
-  .replace('<script>\n{', '<script src="native.js"></script>\n<script>\n{');
+  .replace(/<script>\r?\n\{/, '<script src="native.js"></script>\n<script>\n{');
 if (!html.includes('native.js')) throw new Error('No se pudo insertar native.js');
 fs.writeFileSync(path.join(root, 'app', 'index.html'), html);
 fs.copyFileSync(path.join(root, 'build', 'icon.png'), path.join(root, 'app', 'icon.png'));
