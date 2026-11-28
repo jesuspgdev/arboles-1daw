@@ -2,8 +2,8 @@ name: Publicar instalador de Windows
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
+    paths: [package.json]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      - name: Crear la etiqueta de la versión
+        shell: bash
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          if git ls-remote --exit-code --tags origin "refs/tags/$V" >/dev/null; then
+            echo "La etiqueta $V ya existe"
+          else
+            git tag "$V" && git push origin "$V"
+          fi
 
       - name: Instalar dependencias
         run: npm ci

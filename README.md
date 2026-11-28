@@ -26,9 +26,11 @@ npm run dist       # genera dist/Arboles-1DAW-Setup.exe (en Windows)
 ## Publicar una versión
 
 ```bash
-npm version patch          # sube la versión en package.json y crea la etiqueta
-git push --follow-tags     # GitHub Actions compila y publica el .exe
+npm version patch --no-git-tag-version   # sube la versión en package.json
+git commit -am "Versión X.Y.Z" && git push
 ```
+
+Al cambiar `package.json` en `main`, GitHub Actions crea la etiqueta `vX.Y.Z`, compila el `.exe` en Windows y lo publica en Releases.
 
 Las copias instaladas detectan la versión nueva y se actualizan al cerrarse.
 
