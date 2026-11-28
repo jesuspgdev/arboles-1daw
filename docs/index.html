@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árboles 1DAW · Descargar para Windows</title>
+<meta name="description" content="Organiza las carpetas, documentos y tareas del curso 1.º DAW con árboles visuales y tableros por módulo. Programa gratuito para Windows.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: página de producto sobria, de herramienta seria hecha por un estudiante
+   IDEA: la misma mesa de planos de la app: fondo punteado y el recorrido numerado de estaciones
+   PICTURE: la app real en su ventana, grande, junto al botón de descarga
+   COLOUR and TYPE: pizarra #455A64, niebla #ECEFF1, violeta #6A45C9; Schibsted Grotesk
+   LAYOUT: banda pizarra con título y descarga, captura grande, tres funciones con capturas, instalación en pasos, datos, pie */
+:root{color-scheme:light dark;--bg:light-dark(#FAFBFB,#12171a);--ink:light-dark(#1F2A30,#E3E9EC);--muted:light-dark(#5B6D75,#98A8AF);--bd:light-dark(#CFD8DC,#33424A);--card:light-dark(#fff,#1E272C);--slate:#455A64;--deep:light-dark(#37474F,#1B2429);--acc:light-dark(#6A45C9,#B39BFF);--fog:light-dark(#ECEFF1,#182025);--dot:light-dark(#CBD5D9,#26323a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+header.top{background:var(--deep);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+header.top img{width:34px;height:34px;border-radius:8px}
+header.top b{font-size:18px;font-weight:700}
+header.top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+header.top nav a{color:#dfe6e9;text-decoration:none;font-size:15px;font-weight:500}
+header.top nav a:hover{color:#fff;text-decoration:underline}
+.hero{background:var(--slate);color:#fff;padding:56px 0 0;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff22 1.2px,transparent 1.5px);background-size:24px 24px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.hero p.lead{font-size:20px;max-width:640px;margin:0;color:#e3eaed}
+.dl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 24px;border-radius:12px;background:#fff;color:#2b2140;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 10px 24px -12px #0008}
+.btn svg{width:22px;height:22px}
+.btn:hover{background:#F1ECFF}
+.btn:focus-visible{outline:3px solid #B39BFF;outline-offset:3px}
+.meta{font-size:15px;color:#dbe3e6}
+.meta span+span::before{content:"·";margin:0 8px;opacity:.7}
+.shot{margin:16px 0 -120px;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -24px #0d151a99;border:1px solid #ffffff2e;background:#263238}
+.shot .chrome{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#2E3D44}
+.shot .chrome i{width:11px;height:11px;border-radius:50%;background:#90A4AE}
+.shot .chrome span{margin-left:10px;font-size:13px;color:#cfd8dc}
+.shot img{display:block;width:100%;height:auto}
+main{padding-top:160px}
+section{padding:56px 0}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 12px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);max-width:680px;margin:0 0 32px}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:28px 0}
+.feat:nth-child(even) .txt{order:2}
+.feat h3{font-size:24px;margin:0 0 8px;font-weight:700}
+.feat p{margin:0 0 10px;color:var(--muted)}
+.feat ul{margin:0;padding-left:20px}
+.feat li{margin-bottom:6px}
+.feat figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 14px 30px -18px #1f292f55}
+.feat figure img{display:block;width:100%;height:auto}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.route li{position:relative;padding-top:44px}
+.route li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;border:3px solid var(--acc);background:var(--card);display:grid;place-items:center;font-weight:700;color:var(--acc);font-size:15px;z-index:1}
+.route li::after{content:"";position:absolute;top:15px;left:32px;right:-22px;height:2px;background:var(--bd)}
+.route li:last-child::after{right:0}
+.route h3{font-size:19px;margin:0 0 6px}
+.route p{margin:0;color:var(--muted);font-size:16px}
+.note{background:var(--fog);border-radius:12px;padding:16px 18px;margin-top:28px;font-size:16px}
+.note b{display:block;margin-bottom:4px}
+.data{background:var(--fog);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.5px);background-size:24px 24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+code{font-size:15px;background:var(--fog);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.card code{background:var(--bg)}
+.cta{text-align:center}
+.cta .btn{background:var(--acc);color:light-dark(#fff,#16121f)}
+.cta .btn:hover{filter:brightness(1.08)}
+.cta .meta{color:var(--muted);margin-top:10px}
+footer{border-top:1px solid var(--bd);padding:26px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr);gap:18px}.feat:nth-child(even) .txt{order:0}.route{grid-template-columns:minmax(0,1fr)}.route li::after{display:none}.grid2{grid-template-columns:minmax(0,1fr)}.shot{margin-bottom:-60px}main{padding-top:90px}.hero p.lead{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="img/icon.png" alt=""><b>Árboles 1DAW</b><nav><a href="#funciones">Funciones</a><a href="#instalar">Instalar</a><a href="#datos">Tus datos</a><a href="https://github.com/jesuspgdev/arboles-1daw">Código</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Árboles 1DAW</h1>
+  <p class="lead">Diseña las carpetas y documentos del curso como un árbol, sigue cada tarea por un tablero de diez paradas y trabaja con Claude sobre los mismos datos.</p>
+  <div class="dl">
+    <a class="btn" id="dlBtn" href="https://github.com/jesuspgdev/arboles-1daw/releases/latest/download/Arboles-1DAW-Setup.exe"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar para Windows</a>
+    <div class="meta"><span id="ver">Última versión</span><span>Windows 10 y 11, 64 bits</span><span id="size">Gratis</span></div>
+  </div>
+  <div class="shot"><div class="chrome"><i></i><i></i><i></i><span>Árboles 1DAW</span></div><img src="img/tableros.webp" width="1440" height="900" alt="Tablero de Programación con columnas numeradas: Sin empezar, Planificado, Investigando, Haciendo y Bloqueado, con tarjetas de tareas"></div>
+</div></div>
+
+<main>
+<section id="funciones"><div class="wrap">
+  <h2>Tres vistas, los mismos datos</h2>
+  <p class="sub">Las capturas muestran datos de ejemplo.</p>
+  <div class="feat"><div class="txt"><h3>Árboles de carpetas y documentos</h3><p>Diseña la estructura antes de crearla. Mueve fichas, conéctalas y cambia entre varios árboles guardados con su nombre.</p><ul><li>Cada carpeta tiene nombre, descripción breve y su LEEME.md obligatorio.</li><li>Documentos .md o .txt con su contenido.</li><li>«Crear en el disco» genera las carpetas y archivos reales.</li></ul></div><figure><img src="img/arboles.webp" width="1440" height="900" alt="Árbol Mis archivos 1DAW con la carpeta Programación seleccionada y su panel de edición" loading="lazy"></figure></div>
+  <div class="feat"><div class="txt"><h3>Tableros por módulo</h3><p>Cada tarea avanza por diez paradas, de «Sin empezar» a «Calificado». Puedes renombrar, añadir o quitar columnas.</p><ul><li>Fechas de apertura y entrega, tema, prioridad, pasos y nota.</li><li>Aviso cuando dos entregas caen el mismo día o seguidas.</li><li>Datos de cada módulo: profesor, clases, tema actual y Moodle.</li></ul></div><figure><img src="img/oscuro.webp" width="1440" height="900" alt="Tablero de Programación en tema oscuro" loading="lazy"></figure></div>
+  <div class="feat"><div class="txt"><h3>Claude, dentro y fuera</h3><p>El asistente de la app lee tus árboles y tableros y los cambia cuando se lo pides, con tu clave de la API de Anthropic.</p><ul><li>Bandeja de peticiones que Claude atiende desde el chat.</li><li>Los datos son archivos .json legibles: Claude los lee al conectar la carpeta.</li><li>Tema claro u oscuro, cinco colores de acento, tamaño y densidad.</li></ul></div><figure><img src="img/apariencia.webp" width="1440" height="900" alt="Ajustes de apariencia con tema, color de acento, tamaño de texto y vista previa" loading="lazy"></figure></div>
+</div></section>
+
+<section id="instalar"><div class="wrap">
+  <h2>Instalar en tres pasos</h2>
+  <p class="sub">Unos 100 MB. Se actualiza sola: cuando publico una versión nueva, la descarga y la instala al cerrar.</p>
+  <ol class="route">
+    <li><h3>Descarga el instalador</h3><p>Pulsa «Descargar para Windows» y abre <code>Arboles-1DAW-Setup.exe</code>.</p></li>
+    <li><h3>Permite que se ejecute</h3><p>Si aparece «Windows protegió su PC», pulsa «Más información» y después «Ejecutar de todas formas».</p></li>
+    <li><h3>Instala y abre</h3><p>Elige la carpeta o deja la que viene. Tendrás acceso directo en el escritorio y en el menú Inicio.</p></li>
+  </ol>
+  <div class="note"><b>Por qué sale el aviso de Windows</b>El instalador no lleva firma digital de pago, así que SmartScreen no lo reconoce. El código es público en GitHub y el instalador se compila allí, en un servidor de Windows, a partir de ese código.</div>
+</div></section>
+
+<section id="datos" class="data"><div class="wrap">
+  <h2>Tus datos se quedan en tu ordenador</h2>
+  <p class="sub">No hay cuenta ni servidor propio. Todo se guarda como archivos que puedes abrir, copiar o llevar a otro equipo.</p>
+  <div class="grid2">
+    <div class="card"><h3>Dónde</h3><p><code>Documentos\Arboles 1DAW\datos</code>. Una carpeta para árboles, otra para tableros y otra para la bandeja. Puedes ponerla en una carpeta sincronizada para tener copia.</p></div>
+    <div class="card"><h3>Qué sale del equipo</h3><p>Nada, salvo dos cosas: las peticiones al asistente, que van a la API de Anthropic con tu clave, y la comprobación de actualizaciones en GitHub.</p></div>
+    <div class="card"><h3>Exportar e importar</h3><p>Cada árbol se exporta a .json y se importa en otro equipo o en la versión web de Claude.</p></div>
+    <div class="card"><h3>Desinstalar</h3><p>Desde Configuración de Windows, Aplicaciones. Tus datos no se borran: siguen en Documentos.</p></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Empieza a organizar el curso</h2>
+  <a class="btn" href="https://github.com/jesuspgdev/arboles-1daw/releases/latest/download/Arboles-1DAW-Setup.exe"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar para Windows</a>
+  <p class="meta">También puedes ver todas las versiones en <a href="https://github.com/jesuspgdev/arboles-1daw/releases">GitHub Releases</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Árboles 1DAW, por Jesús Poyatos García</span><a href="https://github.com/jesuspgdev/arboles-1daw">Código fuente</a><a href="https://github.com/jesuspgdev/arboles-1daw/releases">Versiones</a><span>Licencia MIT</span></div></footer>
+<script>
+{
+fetch('https://api.github.com/repos/jesuspgdev/arboles-1daw/releases/latest').then(r=>r.ok?r.json():null).then(d=>{
+ if(!d||!d.tag_name)return;
+ const v=document.getElementById('ver');v.textContent='Versión '+String(d.tag_name).replace(/^v/,'');
+ const a=(d.assets||[]).find(x=>/\.exe$/i.test(x.name));
+ if(a&&a.size){document.getElementById('size').textContent=Math.round(a.size/1048576)+' MB'}
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>

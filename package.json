@@ -1,0 +1,77 @@
+{
+  "name": "arboles-1daw",
+  "productName": "Arboles 1DAW",
+  "version": "1.0.0",
+  "description": "Organiza carpetas, documentos y tableros de trabajo del curso 1.º DAW.",
+  "author": "Jesús Poyatos García",
+  "license": "MIT",
+  "main": "main.js",
+  "homepage": "https://jesuspgdev.github.io/arboles-1daw/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jesuspgdev/arboles-1daw.git"
+  },
+  "scripts": {
+    "prepare-ui": "node scripts/prepare.js",
+    "start": "npm run prepare-ui && electron .",
+    "dist": "npm run prepare-ui && electron-builder --win nsis --x64",
+    "dist:dir": "npm run prepare-ui && electron-builder --dir"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "@fontsource/schibsted-grotesk": "5.3.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.jesuspgdev.arboles1daw",
+    "productName": "Arboles 1DAW",
+    "copyright": "© 2026 Jesús Poyatos García",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Arboles-1DAW-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Árboles 1DAW",
+      "uninstallDisplayName": "Árboles 1DAW",
+      "language": "3082",
+      "installerLanguages": [
+        "es_ES"
+      ]
+    },
+    "linux": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.png"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "jesuspgdev",
+        "repo": "arboles-1daw",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

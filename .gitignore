@@ -1,0 +1,6 @@
+node_modules/
+dist/
+app/index.html
+app/fonts/
+app/fonts.css
+app/icon.png
